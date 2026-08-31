@@ -1,16 +1,29 @@
 {
-  "posts":[
+  "posts": [
     {
-      "id": 1,
+      "id": "1",
       "title": "RTK Query",
-      "content":"lrean RTK Query",
-      "date":"20/08/2026"
+      "content": "lrean RTK Query",
+      "date": "20/08/2026"
     },
     {
-      "id": 1,
+      "id": "2",
       "title": "React js",
-      "content":"Lrean React js",
-      "date":"10/05/2025"
+      "content": "Lrean React js",
+      "date": "10/05/2025"
+    },
+    {
+      "title": "tete",
+      "centent": "tetet",
+      "date": "2026-08-12",
+      "id": "3"
+    },
+    {
+      "id": "SFpcc1O3Qxw",
+      "title": "uueu",
+      "centent": "tetetv hcevq",
+      "date": "2026-08-26"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

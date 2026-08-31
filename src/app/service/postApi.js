@@ -6,11 +6,21 @@ export const postApi = createApi({
     baseUrl: 'http://localhost:5000/',
   }),
 
-  endpoints: (builder) => ({
-    getAllPosts: builder.query({
-      query: () => 'posts',
-    }),
-  }),
+  endpoints: (builder) => {
+      return {
+        getAllPosts: builder.query({
+          query: () => 'posts',
+        }),
+
+        addPost: builder.mutation({
+          query: (post) => ({
+              url: '/posts',
+              method: 'POST',
+              body: post
+          }) 
+        })
+      }
+  },
 });
 
-export const { useGetAllPostsQuery } = postApi;
+export const { useGetAllPostsQuery , useAddPostMutation} = postApi;
