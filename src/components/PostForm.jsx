@@ -9,12 +9,19 @@ function PostForm() {
   const [centent , setCentent] = useState('');
   const [date , setDate] = useState('');
 
-  const hendleSubmit = (e) => {
+  const hendleSubmit = async (e) => {
     e.preventDefault();
-    addPost({id: posts.length + 1 , title , centent , date})
-    setTitle("");
-    setCentent("");
-    setDate("");
+    
+    try{
+      await addPost({title , centent , date}).unwrap();
+      setTitle("");
+      setCentent("");
+      setDate("");
+      setShowForm(!showForm)
+    } catch(error) {
+      console.error('Failed to save the post: ', error);
+    }
+    
   }
   if(isLoading){
       return (
@@ -63,7 +70,7 @@ function PostForm() {
                       </div>
                   </div>
                   <button type="submit" className="px-5 py-2.5 mt-4 sm:mt-6 text-sm font-medium text-center text-white bg-blue-500 rounded-lg focus:ring-4 focus:ring-primary-200 dark:focus:ring-blue-900 cursor-pointer hover:bg-blue-800">
-                      Add post
+                      {isLoading ? 'Add...' : 'Add post'}
                   </button>
               </form>
           </div>

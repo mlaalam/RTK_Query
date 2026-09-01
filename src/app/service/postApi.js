@@ -10,6 +10,7 @@ export const postApi = createApi({
       return {
         getAllPosts: builder.query({
           query: () => 'posts',
+          providesTags: ['Posts'],
         }),
 
         addPost: builder.mutation({
@@ -17,7 +18,8 @@ export const postApi = createApi({
               url: '/posts',
               method: 'POST',
               body: post
-          }) 
+          }) ,
+          invalidatesTags: ['Posts'],
         })
       }
   },
