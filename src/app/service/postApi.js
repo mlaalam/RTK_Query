@@ -20,6 +20,17 @@ export const postApi = createApi({
               body: post
           }) ,
           invalidatesTags: ['Posts'],
+        }),
+
+        updatePost: builder.mutation({
+          query: (post) =>{
+            const { id , ...body} = post;
+            return{
+                url:`posts/${id}`,
+                method: 'PUT',
+                body
+            }
+          }
         })
       }
   },
